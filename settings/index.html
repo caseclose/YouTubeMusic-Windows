@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>设置 - YouTube Music Desktop</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #181818;
+      color: #fff;
+      padding: 24px;
+    }
+    h1 { font-size: 20px; margin-bottom: 20px; }
+    .section { margin-bottom: 24px; }
+    .section h2 { font-size: 14px; color: #aaa; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    input[type="checkbox"] { width: 18px; height: 18px; accent-color: #ff0000; }
+    .shortcut-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #333;
+    }
+    .shortcut-row span:last-child { color: #888; font-family: monospace; }
+    .note { font-size: 12px; color: #666; margin-top: 16px; line-height: 1.5; }
+    .login-btn {
+      margin-top: 8px;
+      padding: 10px 16px;
+      background: #ff0000;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      width: 100%;
+    }
+    .login-btn:hover { background: #cc0000; }
+  </style>
+</head>
+<body>
+  <h1>设置</h1>
+
+  <div class="section">
+    <h2>常规</h2>
+    <label><input type="checkbox" id="closeToTray"> 关闭窗口时最小化到系统托盘</label>
+    <label><input type="checkbox" id="autoLaunch"> 开机自动启动</label>
+    <label><input type="checkbox" id="showNotifications"> 切歌时显示通知</label>
+    <label><input type="checkbox" id="miniPlayerAlwaysOnTop"> 迷你播放器始终置顶</label>
+  </div>
+
+  <div class="section">
+    <h2>快捷键</h2>
+    <div class="shortcut-row"><span>显示/隐藏主窗口</span><span>Ctrl+Shift+Y</span></div>
+    <div class="shortcut-row"><span>迷你播放器</span><span>Ctrl+Shift+M</span></div>
+    <div class="shortcut-row"><span>喜欢当前歌曲</span><span>Ctrl+Shift+L</span></div>
+    <div class="shortcut-row"><span>播放/暂停</span><span>Media Play/Pause</span></div>
+    <div class="shortcut-row"><span>下一首</span><span>Media Next Track</span></div>
+    <div class="shortcut-row"><span>上一首</span><span>Media Previous Track</span></div>
+  </div>
+
+  <div class="section">
+    <h2>登录</h2>
+    <p class="note" style="margin-top:0;margin-bottom:12px;">
+      若应用内 Google 登录失败，请使用浏览器登录（推荐）。
+    </p>
+    <button class="login-btn" id="browserLogin">在浏览器中登录并同步</button>
+  </div>
+
+  <p class="note">
+    本应用为非官方第三方客户端，使用需遵守 YouTube 服务条款。<br>
+    浏览器登录步骤：在 Chrome/Edge 完成登录 → 回到应用点击「同步登录」。
+  </p>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

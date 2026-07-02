@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini Player</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: transparent;
+      overflow: hidden;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+    .player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(24, 24, 24, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      backdrop-filter: blur(12px);
+      color: #fff;
+      height: 100px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    }
+    .cover {
+      width: 56px;
+      height: 56px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #333;
+      flex-shrink: 0;
+    }
+    .info {
+      flex: 1;
+      min-width: 0;
+      -webkit-app-region: no-drag;
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .artist {
+      font-size: 11px;
+      color: #aaa;
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .progress-wrap {
+      margin-top: 6px;
+      height: 3px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      background: #ff0000;
+      width: 0%;
+      transition: width 0.3s linear;
+    }
+    .controls {
+      display: flex;
+      gap: 4px;
+      -webkit-app-region: no-drag;
+    }
+    .btn {
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: rgba(255,255,255,0.2); }
+    .btn-play { background: #fff; color: #000; width: 36px; height: 36px; }
+    .btn-play:hover { background: #eee; }
+  </style>
+</head>
+<body>
+  <div class="player">
+    <img class="cover" id="cover" src="" alt="">
+    <div class="info">
+      <div class="title" id="title">未在播放</div>
+      <div class="artist" id="artist"></div>
+      <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+    </div>
+    <div class="controls">
+      <button class="btn" id="prev" title="上一首">⏮</button>
+      <button class="btn btn-play" id="playPause" title="播放/暂停">▶</button>
+      <button class="btn" id="next" title="下一首">⏭</button>
+    </div>
+  </div>
+  <script src="./renderer.js"></script>
+</body>
+</html>
